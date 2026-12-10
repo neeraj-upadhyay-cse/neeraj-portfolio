@@ -61,10 +61,9 @@
 
                 <h1>NEERAJ<span>.</span></h1>
 
-                <h2>
-                    Building Ideas Into
-                    <span>Digital Experiences.</span>
-                </h2>
+               <h2 class="hero-role">
+    I'm a <span id="typing-text"></span><span class="typing-cursor">|</span>
+</h2>
 
                 <p class="hero-description">
                     I'm a Computer Science Engineering student passionate
@@ -459,6 +458,46 @@
 
         document.getElementById("current-year").textContent =
             new Date().getFullYear();
+            const roles = [
+    "Java Developer",
+    "Python Developer",
+    "Software Engineer",
+    "Full Stack Developer",
+    "AI/ML Enthusiast"
+];
+
+const typingText = document.getElementById("typing-text");
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const currentRole = roles[roleIndex];
+
+    if (!deleting) {
+        charIndex++;
+        typingText.textContent = currentRole.substring(0, charIndex);
+
+        if (charIndex === currentRole.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1500);
+            return;
+        }
+    } else {
+        charIndex--;
+        typingText.textContent = currentRole.substring(0, charIndex);
+
+        if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+}
+
+typeEffect();
     </script>
 
 </body>
